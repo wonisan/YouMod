@@ -205,7 +205,7 @@ jobs:
           fi
           cyan -i youtube.ipa -o stage.ipa -uwef *.deb -n "${{ inputs.display_name }}" -b ${{ inputs.bundle_id }} $icon_arg
 
-       - name: Get Theos commit (cache key)
+      - name: Get Theos commit (cache key)
         run: |
           get_commit_hash() { git ls-remote "$1" HEAD | awk '{print substr($1,1,7)}'; }
           echo "THEOS_COMMIT=$(get_commit_hash https://github.com/roothide/theos)" >> $GITHUB_ENV
