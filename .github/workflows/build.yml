@@ -166,14 +166,3 @@ jobs:
             "Description: Automated repository for YouMod's latest builds" > Release
           cat Packages Release
           ls -R .
-
-      - name: Publish APT repo to Pages
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          personal_token: ${{ secrets.PAGES_TOKEN }}
-          external_repository: Tonwalter888/youmod-repo
-          publish_branch: main
-          publish_dir: site
-          force_orphan: true
-          user_name: github-actions[bot]
-          user_email: 41898282+github-actions[bot]@users.noreply.github.com
